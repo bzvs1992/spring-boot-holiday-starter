@@ -1,0 +1,6 @@
+-- 节假日完整快照表，需由使用者手动执行或通过 Spring SQL Init 加载。
+CREATE TABLE IF NOT EXISTS holiday_snapshot (
+    id TINYINT NOT NULL PRIMARY KEY,
+    data LONGTEXT NOT NULL,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE = InnoDB;

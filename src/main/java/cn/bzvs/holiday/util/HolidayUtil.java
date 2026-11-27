@@ -15,7 +15,6 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
@@ -184,6 +183,29 @@ public class HolidayUtil {
   }
 
   /**
+   * 从本地 JSON 文件或 classpath 资源加载节假日数据
+   *
+   * @param properties 节假日配置
+   * @param resourceLoader 资源加载器
+   * @return 节假日数据
+   * @throws Exception 加载异常
+   */
+  public static List<CalendarVO> loadLocal(
+      HolidayProperties properties, ResourceLoader resourceLoader) throws Exception {
+    String result;
+    if (FileUtil.exist(properties.getPath())) {
+      result = FileUtil.readString(properties.getPath(), StandardCharsets.UTF_8);
+    } else {
+      Resource resource = resourceLoader.getResource(properties.getPath());
+      try (InputStream inputStream = resource.getInputStream()) {
+        result = StreamUtils.copyToString(inputStream, StandardCharsets.UTF_8);
+      }
+    }
+    Assert.state(StringUtils.hasText(result), "If the data is empty, please configure the data");
+    return JSON.parseArray(result, CalendarVO.class);
+  }
+
+  /**
    * 按配置加载节假日数据并初始化缓存
    *
    * @param properties 节假日配置
@@ -193,31 +215,14 @@ public class HolidayUtil {
   public static void setHolidayData(HolidayProperties properties, ResourceLoader resourceLoader)
       throws Exception {
     List<CalendarVO> calendarVOList;
-    // 本地模式
     if ("local".equals(properties.getType())) {
-      String result;
-      // 使用外部 JSON 文件数据
-      if (FileUtil.exist(properties.getPath())) {
-        result = FileUtil.readString(properties.getPath(), StandardCharsets.UTF_8);
-      }
-      // 使用内部 JSON 文件数据（显式 UTF-8 编码，try-with-resources 确保流关闭）
-      else {
-        Resource resource = resourceLoader.getResource(properties.getPath());
-        try (InputStream inputStream = resource.getInputStream()) {
-          result = StreamUtils.copyToString(inputStream, StandardCharsets.UTF_8);
-        }
-      }
-      Assert.state(StringUtils.hasText(result), "If the data is empty, please configure the data");
-      calendarVOList = JSON.parseArray(result, CalendarVO.class);
-    }
-    // 在线模式
-    else {
-      Set<Integer> years = new HashSet<>();
+      calendarVOList = loadLocal(properties, resourceLoader);
+    } else {
+      Set<Integer> years = new TreeSet<>();
       if (properties.getYears() != null && !properties.getYears().isEmpty()) {
-        years = properties.getYears();
+        years.addAll(properties.getYears());
       }
-      int year = LocalDate.now().getYear();
-      years.add(year);
+      years.add(LocalDate.now().getYear());
       calendarVOList = HolidayUtil.getYears(years);
     }
 

@@ -3,27 +3,101 @@
     "name": "holiday",
     "type": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties",
     "sourceType": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties"
+  },
+  {
+    "name": "holiday.online",
+    "type": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties$OnlineProperties",
+    "sourceType": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties"
+  },
+  {
+    "name": "holiday.repository",
+    "type": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties$RepositoryProperties",
+    "sourceType": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties"
+  },
+  {
+    "name": "holiday.repository.minio",
+    "type": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties$MinioProperties",
+    "sourceType": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties"
   }
 ],"properties": [
   {
     "name": "holiday.type",
     "type": "java.lang.String",
     "defaultValue": "network",
-    "description": "设置节假日数据源类型， network：在线获取；local:本地Json文件获取.",
+    "description": "设置节假日数据源类型，network：在线获取；local：本地 JSON 文件获取。",
     "sourceType": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties"
   },
   {
     "name": "holiday.years",
-    "type": "java.util.Set",
-    "description": "配置 在线获取 模式下，数据获取的年份.",
+    "type": "java.util.Set<java.lang.Integer>",
+    "description": "配置在线获取模式下需要加载的年份。",
     "sourceType": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties",
-    "defaultValue":  []
+    "defaultValue": []
   },
   {
     "name": "holiday.path",
     "type": "java.lang.String",
-    "description": "设置本地Json文件地址，注：在线获取 模式下，本配置无效.",
+    "description": "设置本地 JSON 文件地址，在线模式下无效。",
     "sourceType": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties",
     "defaultValue": "/config/holiday.json"
+  },
+  {
+    "name": "holiday.online.sources",
+    "type": "java.util.List<java.lang.String>",
+    "description": "在线数据源顺序，可选 govcn、baidu；govcn 自动发现并解析官方通知。",
+    "sourceType": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties",
+    "defaultValue": ["govcn", "baidu"]
+  },
+  {
+    "name": "holiday.online.connect-timeout-ms",
+    "type": "java.lang.Integer",
+    "defaultValue": 3000,
+    "description": "在线数据源连接超时时间（毫秒）。",
+    "sourceType": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties"
+  },
+  {
+    "name": "holiday.online.read-timeout-ms",
+    "type": "java.lang.Integer",
+    "defaultValue": 10000,
+    "description": "在线数据源读取超时时间（毫秒）。",
+    "sourceType": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties"
+  },
+  {
+    "name": "holiday.online.max-response-bytes",
+    "type": "java.lang.Integer",
+    "defaultValue": 2097152,
+    "description": "单个在线 HTTP 响应最大字节数。",
+    "sourceType": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties"
+  },
+  {
+    "name": "holiday.repository.type",
+    "type": "java.lang.String",
+    "defaultValue": "memory",
+    "description": "快照仓储类型：memory、redis、mysql、minio、mongodb。",
+    "sourceType": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties"
+  },
+  {
+    "name": "holiday.repository.minio.endpoint",
+    "type": "java.lang.String",
+    "description": "MinIO 服务地址，例如 http://127.0.0.1:9000。",
+    "sourceType": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties"
+  },
+  {
+    "name": "holiday.repository.minio.access-key",
+    "type": "java.lang.String",
+    "description": "MinIO 访问密钥。",
+    "sourceType": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties"
+  },
+  {
+    "name": "holiday.repository.minio.secret-key",
+    "type": "java.lang.String",
+    "description": "MinIO 秘密密钥。",
+    "sourceType": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties"
+  },
+  {
+    "name": "holiday.repository.minio.bucket",
+    "type": "java.lang.String",
+    "description": "预先创建的 MinIO bucket 名称。",
+    "sourceType": "cn.bzvs.holiday.autoconfigure.properties.HolidayProperties"
   }
 ]}

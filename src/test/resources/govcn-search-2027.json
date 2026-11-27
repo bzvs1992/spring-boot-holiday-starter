@@ -1,0 +1,20 @@
+{
+  "searchVO": {
+    "catMap": {
+      "gongwen": {
+        "listVO": [
+          {
+            "title": "国务院办公厅关于<em>2027年</em>部分节假日安排的通知",
+            "url": "https://www.gov.cn/zhengce/content/202611/content_7085101.htm",
+            "pubtimeStr": "2026-11-05"
+          },
+          {
+            "title": "国务院办公厅关于2026年部分节假日安排的通知",
+            "url": "https://www.gov.cn/zhengce/content/202511/content_7040000.htm",
+            "pubtimeStr": "2025-11-04"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -3,6 +3,8 @@ package cn.bzvs.holiday;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import cn.bzvs.holiday.autoconfigure.HolidayAutoConfiguration;
+import cn.bzvs.holiday.repository.HolidayRepository;
+import cn.bzvs.holiday.repository.MemoryHolidayRepository;
 import cn.bzvs.holiday.service.HolidayFixService;
 import cn.bzvs.holiday.service.HolidayService;
 import org.junit.jupiter.api.Test;
@@ -33,6 +35,9 @@ class HolidayAutoConfigurationTest {
             context -> {
               assertThat(context).hasSingleBean(HolidayService.class);
               assertThat(context).hasSingleBean(HolidayFixService.class);
+              assertThat(context).hasSingleBean(HolidayRepository.class);
+              assertThat(context.getBean(HolidayRepository.class))
+                  .isInstanceOf(MemoryHolidayRepository.class);
               HolidayService service = context.getBean(HolidayService.class);
               assertThat(service.isHoliday("2023-10-04")).isTrue();
               assertThat(service.isWeekend("2023-12-09")).isTrue();

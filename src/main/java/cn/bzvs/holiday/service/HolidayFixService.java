@@ -1,12 +1,17 @@
 package cn.bzvs.holiday.service;
 
+import cn.bzvs.holiday.autoconfigure.HolidayDataLoader;
 import cn.bzvs.holiday.autoconfigure.properties.HolidayProperties;
+import cn.bzvs.holiday.datasource.BaiduDataSource;
+import cn.bzvs.holiday.datasource.HolidayDataSource;
+import cn.bzvs.holiday.datasource.LocalFileDataSource;
 import cn.bzvs.holiday.entity.vo.CalendarVO;
+import cn.bzvs.holiday.repository.MemoryHolidayRepository;
 import cn.bzvs.holiday.util.HolidayFix;
-import cn.bzvs.holiday.util.HolidayUtil;
 import java.io.File;
 import java.util.List;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ResourceLoader;
 
 /**
@@ -25,22 +30,53 @@ public class HolidayFixService {
   /** 资源加载器 */
   private final ResourceLoader resourceLoader;
 
+  /** 数据加载与快照生命周期 */
+  private final HolidayDataLoader dataLoader;
+
   /**
-   * 构造函数（构造时触发数据加载）
+   * 兼容构造器，直接实例化时使用本地源或百度源与 memory 仓储
    *
    * @param properties 配置
    * @param resourceLoader 资源加载Loader
    */
   public HolidayFixService(HolidayProperties properties, ResourceLoader resourceLoader) {
+    this(properties, resourceLoader, createDefaultLoader(properties, resourceLoader));
+  }
+
+  /** 创建直接实例化时使用的默认数据加载器 */
+  private static HolidayDataLoader createDefaultLoader(
+      HolidayProperties properties, ResourceLoader resourceLoader) {
+    HolidayDataSource source =
+        "local".equals(properties.getType())
+            ? new LocalFileDataSource(properties, resourceLoader)
+            : new BaiduDataSource();
+    return new HolidayDataLoader(properties, source, new MemoryHolidayRepository());
+  }
+
+  /**
+   * Spring 自动配置构造器
+   *
+   * @param properties 配置
+   * @param resourceLoader 资源加载Loader
+   * @param dataLoader 数据加载器
+   */
+  @Autowired
+  public HolidayFixService(
+      HolidayProperties properties, ResourceLoader resourceLoader, HolidayDataLoader dataLoader) {
     this.properties = properties;
     this.resourceLoader = resourceLoader;
-    reset();
+    this.dataLoader = dataLoader;
+    try {
+      dataLoader.initialize();
+    } catch (Exception e) {
+      log.error("数据初始化失败", e);
+    }
   }
 
   /** 数据重置并刷新 */
   public void reset() {
     try {
-      HolidayUtil.setHolidayData(properties, resourceLoader);
+      dataLoader.reset();
     } catch (Exception e) {
       log.error("数据重置失败", e);
     }

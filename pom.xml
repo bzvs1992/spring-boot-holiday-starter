@@ -25,10 +25,10 @@
         <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
         <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
         <jacoco-plugin.version>0.8.15</jacoco-plugin.version>
-        <!-- 依赖版本（lombok 版本由 Boot BOM 管理，此处仅供注解处理器路径引用） -->
-        <lombok.version>1.18.46</lombok.version>
-        <hutool.version>5.8.47</hutool.version>
-        <fastjson2.version>2.0.64</fastjson2.version>
+        <!-- 依赖版本（Lombok 显式指定版本，避免被 Boot BOM 覆盖） -->
+        <lombok.version>1.18.48</lombok.version>
+        <hutool.version>5.8.48</hutool.version>
+        <fastjson2.version>2.0.66</fastjson2.version>
     </properties>
 
     <dependencyManagement>
@@ -60,6 +60,7 @@
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
             <optional>true</optional>
         </dependency>
         <!-- 测试：JUnit Jupiter（Boot 3.x 为 JUnit 5，Boot 4.x 为 JUnit 6，注解 API 一致） -->
@@ -78,6 +79,37 @@
             <groupId>com.alibaba.fastjson2</groupId>
             <artifactId>fastjson2</artifactId>
             <version>${fastjson2.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.jsoup</groupId>
+            <artifactId>jsoup</artifactId>
+            <version>1.23.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>io.minio</groupId>
+            <artifactId>minio</artifactId>
+            <version>8.5.17</version>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-mongodb</artifactId>
+            <optional>true</optional>
         </dependency>
     </dependencies>
 

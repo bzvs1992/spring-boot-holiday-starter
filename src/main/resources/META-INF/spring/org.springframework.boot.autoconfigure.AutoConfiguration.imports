@@ -1,1 +1,5 @@
 cn.bzvs.holiday.autoconfigure.HolidayAutoConfiguration
+cn.bzvs.holiday.autoconfigure.RedisHolidayAutoConfiguration
+cn.bzvs.holiday.autoconfigure.MySQLHolidayAutoConfiguration
+cn.bzvs.holiday.autoconfigure.MinioHolidayAutoConfiguration
+cn.bzvs.holiday.autoconfigure.MongoHolidayAutoConfiguration
